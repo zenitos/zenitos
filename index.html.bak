@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenitos | Service & Innovation</title>
+    <meta name="description" content="Zenitos - Bridging the gap between Service and Innovation.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2c',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'ticker': 'ticker 30s linear infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        ticker: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Utilities */
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.6) 100%);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px -10px rgba(139, 92, 246, 0.15);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #c084fc, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .aurora-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #22d3ee 100%);
+            filter: blur(100px);
+            opacity: 0.4;
+        }
+
+        /* Hide scrollbar for ticker */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-300 antialiased selection:bg-violet-500/30 selection:text-white">
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-violet-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-10%] left-[20%] w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex-shrink-0 cursor-pointer group">
+                        <span class="text-2xl font-bold text-white tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-400 group-hover:to-cyan-400 transition-all duration-300">
+                            Zenitos<span class="text-cyan-400">.</span>
+                        </span>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-8">
+                            <a href="#services" class="hover:text-white transition-colors duration-200 text-sm font-medium">Services</a>
+                            <a href="#products" class="hover:text-white transition-colors duration-200 text-sm font-medium">Products</a>
+                            <a href="#about" class="hover:text-white transition-colors duration-200 text-sm font-medium">About</a>
+                            <a href="#contact" class="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-300 hover:scale-105">
+                                Let's Talk
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Mobile menu button -->
+                    <div class="-mr-2 flex md:hidden">
+                        <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/10 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                            <span class="sr-only">Open main menu</span>
+                            <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+            <div class="inline-flex items-center px-4 py-2 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-sm font-medium mb-8 animate-float">
+                <span class="flex h-2 w-2 rounded-full bg-violet-400 mr-2 animate-pulse"></span>
+                The Future of Software
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-8 leading-tight">
+                Bridging the gap between <br />
+                <span class="text-gradient">Service & Innovation</span>
+            </h1>
+            
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-400 mb-10">
+                Zenitos is a hybrid technology company. We are a Service Provider that builds custom solutions, and a Product Studio incubating the next generation of SaaS.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="group relative inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-violet-600 font-pj focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-600 rounded-full hover:bg-violet-700">
+                    <div class="absolute -inset-3 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 opacity-20 group-hover:opacity-40 blur transition-opacity duration-200"></div>
+                    Start a Project
+                    <svg class="w-5 h-5 ml-2 -mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </a>
+                <a href="#products" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-slate-300 transition-all duration-200 bg-transparent border border-white/10 rounded-full hover:bg-white/5 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900">
+                    Explore Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Bento Grid) -->
+    <section id="services" class="relative z-10 py-24 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Services</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-violet-500 to-cyan-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Large Card -->
+                <div class="md:col-span-2 glass-card rounded-3xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <svg class="w-48 h-48 text-cyan-500" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path></svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Custom AI Development</h3>
+                        <p class="text-slate-400 mb-6 max-w-lg">
+                            We build bespoke artificial intelligence solutions tailored to your business needs. From NLP models to computer vision, we bridge the gap between theoretical AI and practical application.
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 text-xs rounded-full border border-cyan-500/20">LLMs</span>
+                            <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 text-xs rounded-full border border-cyan-500/20">Computer Vision</span>
+                            <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 text-xs rounded-full border border-cyan-500/20">Automation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tall Card -->
+                <div class="md:row-span-2 glass-card rounded-3xl p-8 relative overflow-hidden group">
+                    <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-violet-600/30 rounded-full blur-3xl group-hover:bg-violet-600/50 transition-colors"></div>
+                    <div class="relative z-10 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 bg-violet-500/10 rounded-2xl flex items-center justify-center mb-6 border border-violet-500/20 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-violet-400 transition-colors">SaaS Incubation</h3>
+                            <p class="text-slate-400">
+                                Have an idea? We partner with founders to bring SaaS products to life. From MVP to scaling, we provide the technical muscle.
+                            </p>
+                        </div>
+                        <div class="mt-8">
+                            <ul class="space-y-3">
+                                <li class="flex items-center text-slate-300 text-sm">
+                                    <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    Technical Strategy
+                                </li>
+                                <li class="flex items-center text-slate-300 text-sm">
+                                    <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    MVP Development
+                                </li>
+                                <li class="flex items-center text-slate-300 text-sm">
+                                    <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    Go-to-Market Tech Support
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regular Card -->
+                <div class="glass-card rounded-3xl p-8 group">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 border border-blue-500/20 group-hover:rotate-12 transition-transform">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">Cloud Architecture</h3>
+                    <p class="text-slate-400 text-sm">
+                        Scalable, secure, and cost-effective cloud solutions on AWS, Azure, and GCP.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section (Highlight Bento) -->
+    <section id="products" class="relative z-10 py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 flex flex-col md:flex-row justify-between items-end">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Our Products</h2>
+                    <p class="text-slate-400 text-lg">Innovations brewed in our own labs.</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <a href="#" class="text-violet-400 hover:text-white transition-colors flex items-center font-medium">
+                        View All Labs
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="group relative rounded-3xl overflow-hidden glass-card hover:border-violet-500/50 transition-all duration-500">
+                    <div class="aspect-w-16 aspect-h-9 w-full h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/ffffff?text=Recipefy.io" alt="Recipefy.io" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Recipefy.io</h3>
+                                <p class="text-violet-400 text-sm font-medium">Culinary AI</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-violet-600 transition-colors">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </div>
+                        </div>
+                        <p class="text-slate-400">AI-powered recipe generation and meal planning assistant that reduces food waste.</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group relative rounded-3xl overflow-hidden glass-card hover:border-cyan-500/50 transition-all duration-500">
+                    <div class="aspect-w-16 aspect-h-9 w-full h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/ffffff?text=RealtyfyAI" alt="RealtyfyAI" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">realtyfyai.com</h3>
+                                <p class="text-cyan-400 text-sm font-medium">Real Estate Vision</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-cyan-600 transition-colors">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </div>
+                        </div>
+                        <p class="text-slate-400">Automated property description and visual enhancement for real estate agents.</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group relative rounded-3xl overflow-hidden glass-card hover:border-pink-500/50 transition-all duration-500 md:col-span-2 lg:col-span-1">
+                    <div class="aspect-w-16 aspect-h-9 w-full h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/ffffff?text=Salonkhan" alt="Salonkhan" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">salonkhan.com</h3>
+                                <p class="text-pink-400 text-sm font-medium">Salon Management SaaS</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-pink-600 transition-colors">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </div>
+                        </div>
+                        <p class="text-slate-400">Comprehensive booking and management platform for high-end salons.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Ticker -->
+    <section class="py-10 border-y border-white/5 bg-slate-900/80 backdrop-blur-sm overflow-hidden">
+        <div class="relative w-full">
+            <div class="flex whitespace-nowrap animate-ticker gap-16 items-center">
+                <!-- Repeated logos for infinite sensation -->
+                <span class="text-2xl font-bold text-slate-600">ALPHA CORP</span>
+                <span class="text-2xl font-bold text-slate-600">BETA LABS</span>
+                <span class="text-2xl font-bold text-slate-600">GAMMA SYSTEMS</span>
+                <span class="text-2xl font-bold text-slate-600">DELTA TECH</span>
+                <span class="text-2xl font-bold text-slate-600">EPSILON AI</span>
+                <span class="text-2xl font-bold text-slate-600">ZETA STUDIOS</span>
+                <span class="text-2xl font-bold text-slate-600">ALPHA CORP</span>
+                <span class="text-2xl font-bold text-slate-600">BETA LABS</span>
+                <span class="text-2xl font-bold text-slate-600">GAMMA SYSTEMS</span>
+                <span class="text-2xl font-bold text-slate-600">DELTA TECH</span>
+                <span class="text-2xl font-bold text-slate-600">EPSILON AI</span>
+                <span class="text-2xl font-bold text-slate-600">ZETA STUDIOS</span>
+            </div>
+            <!-- Gradient masks for fade effect -->
+            <div class="absolute top-0 left-0 h-full w-24 bg-gradient-to-r from-slate-900 to-transparent z-10"></div>
+            <div class="absolute top-0 right-0 h-full w-24 bg-gradient-to-l from-slate-900 to-transparent z-10"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative z-10 py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-14 border border-white/10 relative overflow-hidden">
+                <!-- Decorative glow -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-gradient-to-r from-transparent via-violet-500 to-transparent opacity-50"></div>
+                
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Let's build the future.</h2>
+                    <p class="text-slate-400">Tell us about your project or idea.</p>
+                </div>
+
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative group">
+                            <input type="text" id="name" required class="block py-4 px-0 w-full text-white bg-transparent border-0 border-b-2 border-slate-700 appearance-none focus:outline-none focus:ring-0 focus:border-violet-500 peer">
+                            <label for="name" class="peer-focus:font-medium absolute text-sm text-slate-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-violet-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Your Name</label>
+                        </div>
+                        <div class="relative group">
+                            <input type="email" id="email" required class="block py-4 px-0 w-full text-white bg-transparent border-0 border-b-2 border-slate-700 appearance-none focus:outline-none focus:ring-0 focus:border-violet-500 peer">
+                            <label for="email" class="peer-focus:font-medium absolute text-sm text-slate-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-violet-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Email Address</label>
+                        </div>
+                    </div>
+                    <div class="relative group mt-6">
+                        <textarea id="message" rows="4" required class="block py-4 px-0 w-full text-white bg-transparent border-0 border-b-2 border-slate-700 appearance-none focus:outline-none focus:ring-0 focus:border-violet-500 peer"></textarea>
+                        <label for="message" class="peer-focus:font-medium absolute text-sm text-slate-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-violet-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Project Details</label>
+                    </div>
+                    
+                    <div class="text-center mt-12">
+                        <button type="submit" class="inline-flex items-center justify-center px-10 py-4 text-base font-bold text-white transition-all duration-200 bg-gradient-to-r from-violet-600 to-cyan-600 rounded-full hover:shadow-lg hover:shadow-violet-500/30 transform hover:-translate-y-1">
+                            Send Message
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-2xl font-bold text-white tracking-tight">
+                Zenitos<span class="text-cyan-400">.</span>
+            </div>
+            <div class="text-slate-500 text-sm">
+                &copy; 2025 Zenitos Software Services. All rights reserved.
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-500 hover:text-white transition-colors">LinkedIn</a>
+                <a href="#" class="text-slate-500 hover:text-white transition-colors">Twitter</a>
+                <a href="#" class="text-slate-500 hover:text-white transition-colors">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
