@@ -1,30 +1,37 @@
 const Hero = () => (
-    <section className="relative z-10 pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
-            <div className="inline-flex items-center px-4 py-2 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-sm font-medium mb-8 animate-float">
-                <span className="flex h-2 w-2 rounded-full bg-violet-400 mr-2 animate-pulse"></span>
-                The Future of Software
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-8 leading-tight">
-                Bridging the gap between <br />
-                <span className="text-gradient">Service & Innovation</span>
-            </h1>
-
-            <p className="mt-4 max-w-2xl mx-auto text-xl text-slate-400 mb-10">
-                Zenitos is a hybrid technology company. We are a Service Provider that builds custom solutions, and a Product Studio incubating the next generation of SaaS.
+    <section id="top" className="border-b border-line bg-paper">
+        <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-24">
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium tracking-wide text-ink-soft uppercase">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                AI agency &amp; product engineering studio
             </p>
 
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#contact" className="group relative inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-violet-600 font-pj focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-600 rounded-full hover:bg-violet-700">
-                    <div className="absolute -inset-3 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 opacity-20 group-hover:opacity-40 blur transition-opacity duration-200"></div>
-                    Start a Project
-                    <svg className="w-5 h-5 ml-2 -mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+            <h1 className="max-w-3xl text-4xl leading-[1.06] font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+                We build AI products and growth systems that move businesses forward.
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">
+                Zenitos is an AI agency and software service partner. We help founders design and ship AI-native products from zero to production — and help growing businesses deploy practical AI workflows, revenue engines, and assistants inside the tools they already use.
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                    href="#contact"
+                    className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-accent-deep"
+                >
+                    Tell us what you’re building
                 </a>
-                <a href="#products" className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-slate-300 transition-all duration-200 bg-transparent border border-white/10 rounded-full hover:bg-white/5 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900">
-                    Explore Products
+                <a
+                    href="#solutions"
+                    className="inline-flex items-center justify-center rounded-full border border-line bg-white px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink/30"
+                >
+                    See solutions &amp; packages
                 </a>
             </div>
+
+            <p className="mt-8 text-sm text-ink-soft">
+                Fixed-scope engagements starting at <strong className="font-semibold text-ink">$1,000</strong> for a one-week AI Opportunity &amp; Audit. Full code ownership, zero lock-in.
+            </p>
         </div>
     </section>
 );

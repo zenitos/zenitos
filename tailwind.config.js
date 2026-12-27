@@ -4,40 +4,23 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
       },
       colors: {
-        slate: {
-          850: '#151e2c',
-          900: '#0f172a',
-          950: '#020617',
-        }
-      },
-      animation: {
-        'blob': 'blob 7s infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'ticker': 'ticker 30s linear infinite',
-      },
-      keyframes: {
-        blob: {
-          '0%': { transform: 'translate(0px, 0px) scale(1)' },
-          '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-          '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-          '100%': { transform: 'translate(0px, 0px) scale(1)' },
+        ink: {
+          DEFAULT: '#14110f',
+          soft: '#4b433d',
         },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
+        paper: '#fbf8f4',
+        line: '#e7e1da',
+        accent: {
+          DEFAULT: '#b8461f',
+          deep: '#8f3415',
         },
-        ticker: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-100%)' },
-        }
-      }
+      },
     },
   },
   plugins: [],

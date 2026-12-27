@@ -1,17 +1,17 @@
 import Hero from './Hero';
-import About from './About';
+import WhoWeHelp from './WhoWeHelp';
 import Services from './Services';
+import Process from './Process';
 import Products from './Products';
-import Clients from './Clients';
+import About from './About';
 import Footer from './Footer';
-import Background from './Background';
 
 export {
     Hero,
-    About,
+    WhoWeHelp,
     Services,
+    Process,
     Products,
-    Clients,
+    About,
     Footer,
-    Background
 };

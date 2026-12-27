@@ -1,29 +1,53 @@
-/* eslint-disable react/prop-types */
-
 const ProductCard = ({ product }) => (
-    <div className={`group relative rounded-3xl overflow-hidden glass-card transition-all duration-500 ${product.colorConfig.border}`}>
-        <div className="aspect-w-16 aspect-h-9 w-full h-64 overflow-hidden">
-            <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-            />
-        </div>
-        <div className="p-8">
-            <div className="flex justify-between items-start mb-4">
-                <div>
-                    <h3 className="text-2xl font-bold text-white">
-                        <a href={product.url} target="_blank" rel="noreferrer">{product.name}</a>
-                    </h3>
-                    <p className={`${product.colorConfig.subtitle} text-sm font-medium`}>{product.subtitle}</p>
-                </div>
-                <div className={`w-10 h-10 rounded-full bg-white/5 flex items-center justify-center transition-colors ${product.colorConfig.iconBg}`}>
-                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                </div>
+    <article className="group flex flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-[0_1px_2px_rgba(20,17,15,0.04)] transition-colors hover:border-ink/25">
+        <div>
+            <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-ink-soft">
+                    {product.category}
+                </span>
+                <a
+                    href={product.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${product.name}`}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink-soft transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white"
+                >
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1.75"
+                            d="M7 17L17 7M17 7H9M17 7v8"
+                        />
+                    </svg>
+                </a>
             </div>
-            <p className="text-slate-400">{product.description}</p>
+
+            <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">
+                <a
+                    href={product.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-accent"
+                >
+                    {product.name}
+                </a>
+            </h3>
+            <p className="mt-1 text-sm font-medium text-accent">{product.subtitle}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{product.description}</p>
         </div>
-    </div>
+
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-4">
+            {product.capabilities.map((cap) => (
+                <span
+                    key={cap}
+                    className="rounded-md bg-paper px-2.5 py-1 text-xs font-medium text-ink-soft"
+                >
+                    {cap}
+                </span>
+            ))}
+        </div>
+    </article>
 );
 
 export default ProductCard;
